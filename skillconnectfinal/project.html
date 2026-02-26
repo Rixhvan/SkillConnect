@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SKILL CONNECT - Learn & Teach Together</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <i class="bi bi-lightning-charge-fill me-2"></i>SKILL CONNECT
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="project.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="browseCoursesPage.html"
+                >Browse Courses</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="teacherLoginPage.html">Teacher Login</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="studentLoginPage.html">Student Login</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="aboutPage.html">About</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <!-- Landing Page -->
+    <div id="landing-page" class="page">
+      <!-- Hero Section -->
+      <section class="hero-section">
+        <div class="container">
+          <div class="row align-items-center">
+            <div class="col-lg-6">
+              <div class="hero-content">
+                <h1>Learn & Teach Together</h1>
+                <p>
+                  Connect with skilled individuals and exchange knowledge in a
+                  peer-to-peer learning environment. Whether you want to teach
+                  what you know or learn something new, Skill Connect makes it
+                  easy.
+                </p>
+                <button
+                  class="btn btn-hero btn-primary-custom"
+                  onclick="window.location.href='studentLoginPage.html'"
+                >
+                  Start Learning
+                </button>
+                <button
+                  class="btn btn-hero btn-outline-custom"
+                  onclick="window.location.href='teacherLoginPage.html'"
+                >
+                  Start Teaching
+                </button>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="hero-image text-center">
+                <i
+                  class="fas fa-users"
+                  style="font-size: 15rem; opacity: 0.2"
+                ></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Section -->
+      <section class="feature-section">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-4 mb-4">
+              <div class="feature-card">
+                <div class="feature-icon">
+                  <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+                <h3>Expert Teachers</h3>
+                <p>
+                  Learn from verified experts in various fields. Our teachers go
+                  through a rigorous verification process to ensure quality
+                  education.
+                </p>
+              </div>
+            </div>
+            <div class="col-lg-4 mb-4">
+              <div class="feature-card">
+                <div class="feature-icon">
+                  <i class="fas fa-video"></i>
+                </div>
+                <h3>Live Video Sessions</h3>
+                <p>
+                  Connect face-to-face with your teachers through our integrated
+                  video chat platform. Schedule sessions that work for you.
+                </p>
+              </div>
+            </div>
+            <div class="col-lg-4 mb-4">
+              <div class="feature-card">
+                <div class="feature-icon">
+                  <i class="fas fa-trophy"></i>
+                </div>
+                <h3>Track Progress</h3>
+                <p>
+                  Monitor your learning journey with detailed progress reports,
+                  quizzes, and assignments. Compete with peers on leaderboards.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="row mt-4">
+            <div class="col-lg-4 mb-4">
+              <div class="feature-card">
+                <div class="feature-icon">
+                  <i class="fas fa-calendar-alt"></i>
+                </div>
+                <h3>Flexible Scheduling</h3>
+                <p>
+                  Book sessions at your convenience. Our calendar system makes
+                  it easy to find time that works for both teachers and
+                  students.
+                </p>
+              </div>
+            </div>
+            <div class="col-lg-4 mb-4">
+              <div class="feature-card">
+                <div class="feature-icon">
+                  <i class="fas fa-comments"></i>
+                </div>
+                <h3>Real-time Chat</h3>
+                <p>
+                  Stay connected with your teachers and classmates through our
+                  integrated messaging system. Ask questions anytime.
+                </p>
+              </div>
+            </div>
+            <div class="col-lg-4 mb-4">
+              <div class="feature-card">
+                <div class="feature-icon">
+                  <i class="fas fa-certificate"></i>
+                </div>
+                <h3>Certificates</h3>
+                <p>
+                  Earn certificates upon completion of courses. Showcase your
+                  new skills and achievements to the world.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works Section -->
+      <section class="feature-section bg-light">
+        <div class="container">
+          <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold">How It Works</h2>
+            <p class="lead">
+              Get started with Skill Connect in just a few simple steps
+            </p>
+          </div>
+          <div class="row">
+            <div class="col-lg-3 mb-4">
+              <div class="text-center">
+                <div class="feature-icon">
+                  <i class="fas fa-user-plus"></i>
+                </div>
+                <h4>1. Sign Up</h4>
+                <p>Create your account as a student or teacher</p>
+              </div>
+            </div>
+            <div class="col-lg-3 mb-4">
+              <div class="text-center">
+                <div class="feature-icon">
+                  <i class="fas fa-search"></i>
+                </div>
+                <h4>2. Browse</h4>
+                <p>Find courses that match your interests</p>
+              </div>
+            </div>
+            <div class="col-lg-3 mb-4">
+              <div class="text-center">
+                <div class="feature-icon">
+                  <i class="fas fa-handshake"></i>
+                </div>
+                <h4>3. Connect</h4>
+                <p>Connect with teachers or students</p>
+              </div>
+            </div>
+            <div class="col-lg-3 mb-4">
+              <div class="text-center">
+                <div class="feature-icon">
+                  <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h4>4. Learn</h4>
+                <p>Start your learning journey</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Floating Action Button -->
+    <button class="fab" onclick="showChatWidget()">
+      <i class="bi bi-chat-dots"></i>
+    </button>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+  </body>
+</html>

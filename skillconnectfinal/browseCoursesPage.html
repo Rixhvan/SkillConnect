@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SKILL CONNECT - Learn & Teach Together</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <i class="bi bi-lightning-charge-fill me-2"></i>SKILL CONNECT
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="project.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="browseCoursesPage.html"
+                >Browse Courses</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="teacherLoginPage.html">Teacher Login</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="studentLoginPage.html">Student Login</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="aboutPage.html">About</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Browse Courses Page -->
+    <div id="browse-page" class="page">
+      <div class="container dashboard-container">
+        <div class="dashboard-header">
+          <h2>Browse Courses</h2>
+          <p class="text-muted">Discover courses that match your interests</p>
+        </div>
+        <div class="d-flex flex-wrap gap-3 mb-4">
+          <button class="btn btn-secondary" id="back-to-dashboard">
+            Back to Dashboard
+          </button>
+
+          <button
+            class="btn btn-secondary"
+            id="calendar-page"
+            onclick="window.location.href='calendarPage.html'"
+          >
+            Calendar
+          </button>
+
+          <button
+            class="btn btn-secondary"
+            id="chat-page"
+            onclick="window.location.href='chatPage.html'"
+          >
+            Chat
+          </button>
+
+          <button
+            class="btn btn-secondary"
+            id="quiz-page"
+            onclick="window.location.href='quizPage.html'"
+          >
+            Quiz
+          </button>
+        </div>
+
+        <div class="row mb-4">
+          <div class="col-md-6">
+            <div class="input-group">
+              <input
+                type="text"
+                class="form-control"
+                placeholder="Search for courses..."
+                id="course-search-input"
+              />
+              <button
+                class="btn btn-primary"
+                type="button"
+                id="course-search-btn"
+                style="height: 51px"
+              >
+                <i class="bi bi-search"></i>
+              </button>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="d-flex justify-content-md-end">
+              <select
+                class="form-select me-2"
+                id="category-filter"
+                style="width: 180px"
+              >
+                <option selected>All</option>
+                <option>Programming</option>
+                <option>Design</option>
+                <option>Business</option>
+                <option>Language</option>
+                <option>Music</option>
+              </select>
+              <select class="form-select" id="sort-filter" style="width: 180px">
+                <option selected>Sort by</option>
+                <option value="Newest">Newest</option>
+                <option value="PriceLow">Price: Low to High</option>
+                <option value="PriceHigh">Price: High to Low</option>
+                <option value="Rating">Rating</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <!-- Dynamic Courses will appear below static cards -->
+          <div class="row" id="dynamic-courses-container"></div>
+        </div>
+
+        <nav aria-label="Page navigation">
+          <ul class="pagination justify-content-center">
+            <li class="page-item disabled">
+              <a class="page-link" href="#" tabindex="-1">Previous</a>
+            </li>
+            <li class="page-item active">
+              <a class="page-link" href="#">1</a>
+            </li>
+            <li class="page-item"><a class="page-link" href="#">2</a></li>
+            <li class="page-item"><a class="page-link" href="#">3</a></li>
+            <li class="page-item">
+              <a class="page-link" href="#">Next</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+    <!-- JS -->
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Use local backend
+      const API_BASE = "http://localhost/skillconnectfinal/backend";
+      const backBtn = document.getElementById("back-to-dashboard");
+
+      // Read role from localStorage
+      const role = localStorage.getItem("role");
+
+      if (role === "teacher") {
+        backBtn.onclick = () =>
+          (window.location.href = "teacherDashboard.html");
+      } else if (role === "student") {
+        backBtn.onclick = () =>
+          (window.location.href = "studentDashboard.html");
+      } else {
+        // fallback
+        backBtn.onclick = () => (window.location.href = "index.html");
+      }
+
+      let allCourses = []; // store all courses fetched from backend
+
+      async function loadDynamicCourses() {
+        try {
+          const res = await fetch(`${API_BASE}/courses/list.php`);
+          if (!res.ok) throw new Error("Failed to fetch courses");
+          allCourses = await res.json();
+          renderDynamicCourses(allCourses);
+        } catch (err) {
+          console.warn("Courses fetch failed, using sample data:", err.message);
+          // fallback sample data
+          allCourses = [
+            {
+              id: "c1",
+              title: "Web Dev Bootcamp",
+              description: "Intro to web",
+              instructorName: "John Doe",
+              price: 0,
+              category: "Programming",
+              rating: 4.8,
+            },
+            {
+              id: "c2",
+              title: "UI/UX Basics",
+              description: "Design fundamentals",
+              instructorName: "Sarah Johnson",
+              price: 19,
+              category: "Design",
+              rating: 4.6,
+            },
+          ];
+          renderDynamicCourses(allCourses);
+        }
+      }
+
+      // 2️⃣ Render courses in container
+      function renderDynamicCourses(courses) {
+        const container = document.getElementById("dynamic-courses-container");
+        container.innerHTML = ""; // clear previous results
+
+        if (courses.length === 0) {
+          container.innerHTML = "<p class='text-muted'>No courses found.</p>";
+          return;
+        }
+
+        courses.forEach((course) => {
+          const cardCol = document.createElement("div");
+          cardCol.className = "col-md-4 mb-4";
+
+          cardCol.innerHTML = `
+      <div class="course-card">
+        <div class="course-image">
+          ${
+            course.image
+              ? `<img src="${course.image}" alt="${course.title}" class="img-fluid" style="width:100%;height:140px;object-fit:cover;border-radius:6px">`
+              : `<i class="fas fa-book"></i>`
+          }
+        </div>
+        <div class="course-body">
+          <h5 class="course-title">${course.title}</h5>
+          <div class="course-meta">
+            <span><i class="bi bi-person me-1"></i> ${course.instructorName}</span>
+            <span><i class="bi bi-star-fill text-warning me-1"></i> ${course.rating || "0"}</span>
+          </div>
+          <p class="text-muted">${course.description}</p>
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="fw-bold">${
+              course.price ? "$" + course.price : "Free"
+            }</span>
+            <button class="btn btn-primary btn-sm" onclick="window.location.href='courseDetailsPage.html?courseId=${course.id}'">
+              View Details
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+          container.appendChild(cardCol);
+        });
+      }
+
+      // 3️⃣ Live filtering
+      function filterCourses(query) {
+        query = query.toLowerCase();
+        const filteredCourses = allCourses.filter(
+          (course) =>
+            course.title.toLowerCase().includes(query) ||
+            course.description.toLowerCase().includes(query) ||
+            course.instructorName.toLowerCase().includes(query) ||
+            course.category.toLowerCase().includes(query)
+        );
+        renderDynamicCourses(filteredCourses);
+      }
+
+      // 4️⃣ Event listener for live typing
+      const searchInput = document.getElementById("course-search-input");
+      searchInput.addEventListener("input", (e) => {
+        filterCourses(e.target.value);
+      });
+
+      // 5️⃣ Optional: Search button click
+      const searchBtn = document.getElementById("course-search-btn");
+      searchBtn.addEventListener("click", () =>
+        filterCourses(searchInput.value)
+      );
+
+      // Category filtering
+      document
+        .getElementById("category-filter")
+        .addEventListener("change", (e) => {
+          const selectedCategory = e.target.value;
+          if (selectedCategory === "All") {
+            renderDynamicCourses(allCourses);
+          } else {
+            const filtered = allCourses.filter(
+              (course) =>
+                selectedCategory === "All" ||
+                course.category === selectedCategory
+            );
+
+            renderDynamicCourses(filtered);
+          }
+        });
+      // Sort dropdown
+      document.getElementById("sort-filter").addEventListener("change", (e) => {
+        const selectedOption = e.target.value;
+        let sortedCourses = [...allCourses]; // copy original array
+
+        switch (selectedOption) {
+          case "Newest":
+            sortedCourses.sort((a, b) => b.id - a.id);
+            break;
+          case "PriceLow":
+            sortedCourses.sort((a, b) => (a.price || 0) - (b.price || 0));
+            break;
+          case "PriceHigh":
+            sortedCourses.sort((a, b) => (b.price || 0) - (a.price || 0));
+            break;
+          case "Rating":
+            sortedCourses.sort((a, b) => (b.rating || 0) - (a.rating || 0));
+            break;
+          default:
+            sortedCourses = [...allCourses];
+        }
+
+        renderDynamicCourses(sortedCourses);
+      });
+
+      window.addEventListener("DOMContentLoaded", loadDynamicCourses);
+    </script>
+  </body>
+</html>

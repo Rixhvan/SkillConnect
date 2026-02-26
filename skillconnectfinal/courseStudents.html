@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SKILL CONNECT - Course Students</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <i class="bi bi-lightning-charge-fill me-2"></i>SKILL CONNECT
+        </a>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="teacherDashboard.html"
+                >Teacher Dashboard</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="chatPage.html">Chat</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div id="course-students-page" class="page">
+      <div class="container dashboard-container">
+        <div class="dashboard-header">
+          <div class="row align-items-center">
+            <div class="col-md-6">
+              <h2 id="course-title-header">Loading Course...</h2>
+              <p class="text-muted">Students enrolled in this course</p>
+            </div>
+            <div class="col-md-6 text-md-end">
+              <button
+                class="btn btn-outline-secondary"
+                onclick="window.location.href='teacherDashboard.html';"
+              >
+                Back to Dashboard
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-card">
+          <div class="list-group" id="student-list-container">
+            <p id="student-loading-message" class="text-muted">
+              Loading students...
+            </p>
+            </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const API_BASE = "http://localhost/skillconnectfinal/backend";
+      const urlParams = new URLSearchParams(window.location.search);
+      const courseId = urlParams.get("courseId");
+
+      document.addEventListener("DOMContentLoaded", () => {
+        if (!courseId) {
+          document.getElementById("course-title-header").textContent = "Error";
+          document.getElementById("student-loading-message").textContent =
+            "No Course ID provided.";
+          return;
+        }
+        // You can fetch course title here if you want
+        // For now, just load students
+        loadEnrolledStudents();
+      });
+
+      async function loadEnrolledStudents() {
+        const container = document.getElementById("student-list-container");
+        const loadingMsg = document.getElementById(
+          "student-loading-message"
+        );
+
+        try {
+          const res = await fetch(
+            `${API_BASE}/courses/getEnrolledStudents.php?courseId=${courseId}`
+          );
+          if (!res.ok) throw new Error("Could not fetch students");
+
+          const students = await res.json();
+
+          if (students.length === 0) {
+            loadingMsg.textContent =
+              "No students are enrolled in this course yet.";
+            return;
+          }
+
+          loadingMsg.style.display = "none"; // Hide loading
+          container.innerHTML = ""; // Clear container
+
+          students.forEach((student) => {
+            const item = document.createElement("a");
+            item.className =
+              "list-group-item list-group-item-action d-flex justify-content-between align-items-center";
+
+            // THIS IS THE KEY:
+            // This link goes to the chat page with the student's ID and name
+            item.href = `chatPage.html?chatWithId=${
+              student.id
+            }&chatWithName=${encodeURIComponent(student.name)}`;
+
+            item.innerHTML = `
+              <div class="d-flex align-items-center">
+                <div class="user-avatar me-3" style="width: 40px; height: 40px; display: inline-flex;">
+                  ${student.name.charAt(0).toUpperCase()}
+                </div>
+                <span class="fw-bold">${student.name}</span>
+              </div>
+              <button class="btn btn-primary btn-sm">
+                <i class="bi bi-chat-dots me-2"></i>Chat
+              </button>
+            `;
+            container.appendChild(item);
+          });
+        } catch (err) {
+          console.error(err);
+          loadingMsg.textContent = "Error loading students.";
+        }
+      }
+    </script>
+  </body>
+</html>

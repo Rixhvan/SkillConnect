@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SKILL CONNECT - Learn & Teach Together</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <i class="bi bi-lightning-charge-fill me-2"></i>SKILL CONNECT
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="project.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="browseCoursesPage.html"
+                >Browse Courses</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="teacherLoginPage.html">Teacher Login</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="studentLoginPage.html">Student Login</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="aboutPage.html">About</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <!-- Teacher Signup Page -->
+    <div id="teacher-signup-page" class="page">
+      <div class="auth-container">
+        <div class="auth-header">
+          <h2>Teacher Signup</h2>
+          <p>Join our community of educators</p>
+        </div>
+        <div class="auth-body">
+          <form id="teacher-signup-form">
+            <div class="mb-3">
+              <label for="teacher-name" class="form-label">Full Name</label>
+              <input
+                type="text"
+                class="form-control"
+                id="teacher-name"
+                required
+              />
+            </div>
+            <div class="mb-3">
+              <label for="teacher-email-signup" class="form-label"
+                >Email Address</label
+              >
+              <input
+                type="email"
+                class="form-control"
+                id="teacher-email-signup"
+                required
+              />
+            </div>
+            <div class="mb-3">
+              <label for="teacher-username" class="form-label">Username</label>
+              <input
+                type="text"
+                class="form-control"
+                id="teacher-username"
+                required
+              />
+              <small id="username-error" class="text-danger"></small>
+            </div>
+            <div class="mb-3">
+              <label for="teacher-password-signup" class="form-label"
+                >Password</label
+              >
+              <input
+                type="password"
+                class="form-control"
+                id="teacher-password-signup"
+                required
+              />
+              <small id="password-error" class="text-danger"></small>
+            </div>
+            <label
+              style="
+                font-size: 14px;
+                cursor: pointer;
+                display: inline-flex;
+                align-items: center;
+                gap: 3px;
+                white-space: nowrap;
+              "
+            >
+              <input
+                type="checkbox"
+                id="show-password"
+                style="margin: 0; width: 14px; height: 14px"
+              />
+              Show Password
+            </label>
+            <div class="mb-3">
+              <label for="teacher-expertise" class="form-label"
+                >Area of Expertise</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                id="teacher-expertise"
+                placeholder="e.g., Web Development, Mathematics, Music"
+                required
+              />
+            </div>
+
+            <div class="mb-3">
+              <label for="teacher-qualification" class="form-label"
+                >Highest Qualification</label
+              >
+              <select class="form-select" id="teacher-qualification" required>
+                <option value="">Select Qualification</option>
+                <option value="high-school">High School</option>
+                <option value="bachelors">Bachelor's Degree</option>
+                <option value="masters">Master's Degree</option>
+                <option value="phd">PhD</option>
+                <option value="professional">Professional Certification</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="teacher-experience" class="form-label"
+                >Years of Experience</label
+              >
+              <input
+                type="number"
+                class="form-control"
+                id="teacher-experience"
+                min="0"
+                required
+              />
+            </div>
+            <div class="mb-3">
+              <label for="teacher-bio" class="form-label">Bio</label>
+              <textarea
+                class="form-control"
+                id="teacher-bio"
+                rows="3"
+                placeholder="Tell us about yourself and your teaching experience"
+                required
+              ></textarea>
+            </div>
+            <div class="mb-3">
+              <label for="teacher-certificate" class="form-label"
+                >Upload Certificate (PDF)</label
+              >
+              <input
+                type="file"
+                class="form-control"
+                id="teacher-certificate"
+                accept=".pdf"
+              />
+            </div>
+            <button type="button" onclick="signup()" class="btn btn-auth">
+              Sign Up
+            </button>
+            <div class="text-center mt-3">
+              <p>
+                Already have an account?
+                <a href="teacherLoginPage.html">Login</a>
+              </p>
+              <p>
+                <a href="project.html">Back to Home</a>
+              </p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    <!-- JS -->
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const signupForm = document.getElementById("teacher-signup-form");
+
+      const usernameInput = document.getElementById("teacher-username");
+      const usernameError = document.getElementById("username-error");
+
+      const passwordInput = document.getElementById("teacher-password-signup");
+      const passwordError = document.getElementById("password-error");
+
+      const showPasswordCheckbox = document.getElementById("show-password");
+      passwordInput.disabled = true;
+
+      showPasswordCheckbox.addEventListener("change", () => {
+        passwordInput.type = showPasswordCheckbox.checked ? "text" : "password";
+      });
+
+      // Simplified: enable password input when username is non-empty (no network call)
+      usernameInput.addEventListener("input", () => {
+        const username = usernameInput.value.trim();
+        usernameError.textContent = "";
+        if (!username) {
+          usernameError.textContent = "";
+          passwordInput.disabled = true;
+          return;
+        }
+        // basic enable only
+        passwordInput.disabled = false;
+      });
+
+      async function signup() {
+        const name = document.getElementById("teacher-name").value.trim();
+        const email = document
+          .getElementById("teacher-email-signup")
+          .value.trim();
+        const username = document
+          .getElementById("teacher-username")
+          .value.trim();
+        const password = document.getElementById(
+          "teacher-password-signup"
+        ).value;
+        const expertise = document
+          .getElementById("teacher-expertise")
+          .value.split(",")
+          .map((i) => i.trim())
+          .filter((i) => i); // array of interests
+        const qualification = document.getElementById(
+          "teacher-qualification"
+        ).value;
+        const bio = document.getElementById("teacher-bio").value;
+        const years = document.getElementById("teacher-experience").value;
+        const errorMsg = document.getElementById("password-error");
+        errorMsg.textContent = "";
+
+        // Basic validation (only empty checks)
+        if (
+          !name ||
+          !email ||
+          !username ||
+          !password ||
+          !qualification ||
+          !bio ||
+          !expertise.length ||
+          !years
+        ) {
+          errorMsg.textContent = "Please fill in all required fields";
+          return;
+        }
+
+        try {
+          const res = await fetch("http://localhost/skillconnectfinal/backend/auth/register.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({
+              name,
+              email,
+              username,
+              password,
+              role: 'teacher',
+              interests: expertise,
+              level: qualification,
+              bio,
+              years
+            }),
+          });
+
+          const data = await res.json();
+
+          if (!res.ok) {
+            errorMsg.textContent = data.error || data.message || "Signup failed";
+          } else {
+            // Signup successful → redirect to login
+            window.location.href = "teacherLoginPage.html";
+          }
+        } catch (err) {
+          console.error(err);
+          errorMsg.textContent = "Error connecting to server";
+        }
+      }
+    </script>
+  </body>
+</html>

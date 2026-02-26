@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SKILL CONNECT - Learn & Teach Together</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <i class="bi bi-lightning-charge-fill me-2"></i>SKILL CONNECT
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="project.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="browseCoursesPage.html"
+                >Browse Courses</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="teacherLoginPage.html">Teacher Login</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="studentLoginPage.html">Student Login</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="aboutPage.html">About</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Notes/Resources Page -->
+    <div id="notes-page" class="page">
+      <div class="container dashboard-container">
+        <div class="dashboard-header">
+          <h2>Notes & Resources</h2>
+          <p class="text-muted">Access course materials and resources</p>
+        </div>
+
+        <div class="notes-container">
+          <div class="notes-tabs">
+            <div class="notes-tab active" onclick="switchTab('web-dev')">
+              Web Development
+            </div>
+            <div class="notes-tab" onclick="switchTab('javascript')">
+              JavaScript
+            </div>
+            <div class="notes-tab" onclick="switchTab('ui-ux')">
+              UI/UX Design
+            </div>
+          </div>
+
+          <div id="web-dev" class="tab-content active">
+            <div class="resource-item">
+              <div class="resource-icon">
+                <i class="fas fa-file-pdf"></i>
+              </div>
+              <div class="flex-grow-1">
+                <h5>HTML Basics Cheat Sheet</h5>
+                <p class="text-muted mb-0">
+                  A comprehensive guide to HTML tags and elements
+                </p>
+              </div>
+              <button class="btn btn-sm btn-outline-primary">Download</button>
+            </div>
+            <div class="resource-item">
+              <div class="resource-icon">
+                <i class="fas fa-file-powerpoint"></i>
+              </div>
+              <div class="flex-grow-1">
+                <h5>CSS Grid and Flexbox Presentation</h5>
+                <p class="text-muted mb-0">
+                  Slides from Class 5 on CSS layout techniques
+                </p>
+              </div>
+              <button class="btn btn-sm btn-outline-primary">Download</button>
+            </div>
+            <div class="resource-item">
+              <div class="resource-icon">
+                <i class="fas fa-file-code"></i>
+              </div>
+              <div class="flex-grow-1">
+                <h5>Responsive Design Examples</h5>
+                <p class="text-muted mb-0">
+                  Code examples for creating responsive websites
+                </p>
+              </div>
+              <button class="btn btn-sm btn-outline-primary">View Code</button>
+            </div>
+            <div class="resource-item">
+              <div class="resource-icon">
+                <i class="fas fa-link"></i>
+              </div>
+              <div class="flex-grow-1">
+                <h5>Useful Web Development Resources</h5>
+                <p class="text-muted mb-0">
+                  Collection of helpful websites and tools
+                </p>
+              </div>
+              <button class="btn btn-sm btn-outline-primary">Open</button>
+            </div>
+          </div>
+
+          <div id="javascript" class="tab-content">
+            <div class="resource-item">
+              <div class="resource-icon">
+                <i class="fas fa-file-pdf"></i>
+              </div>
+              <div class="flex-grow-1">
+                <h5>JavaScript Fundamentals</h5>
+                <p class="text-muted mb-0">
+                  Introduction to JavaScript syntax and concepts
+                </p>
+              </div>
+              <button class="btn btn-sm btn-outline-primary">Download</button>
+            </div>
+            <div class="resource-item">
+              <div class="resource-icon">
+                <i class="fas fa-file-code"></i>
+              </div>
+              <div class="flex-grow-1">
+                <h5>Async JavaScript Examples</h5>
+                <p class="text-muted mb-0">
+                  Code examples for callbacks, promises, and async/await
+                </p>
+              </div>
+              <button class="btn btn-sm btn-outline-primary">View Code</button>
+            </div>
+          </div>
+
+          <div id="ui-ux" class="tab-content">
+            <div class="resource-item">
+              <div class="resource-icon">
+                <i class="fas fa-file-pdf"></i>
+              </div>
+              <div class="flex-grow-1">
+                <h5>Color Theory Guide</h5>
+                <p class="text-muted mb-0">Understanding color in design</p>
+              </div>
+              <button class="btn btn-sm btn-outline-primary">Download</button>
+            </div>
+            <div class="resource-item">
+              <div class="resource-icon">
+                <i class="fas fa-file-image"></i>
+              </div>
+              <div class="flex-grow-1">
+                <h5>Typography Examples</h5>
+                <p class="text-muted mb-0">
+                  Best practices for typography in web design
+                </p>
+              </div>
+              <button class="btn btn-sm btn-outline-primary">View</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- JS -->
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      async function downloadResource(resourceId) {
+        try {
+          const res = await fetch(`http://localhost/skillconnectfinal/backend/resources/download.php?id=${resourceId}`);
+          if (!res.ok) throw new Error('Download failed');
+          
+          const blob = await res.blob();
+          const url = window.URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `resource-${resourceId}`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          window.URL.revokeObjectURL(url);
+        } catch (err) {
+          console.error(err);
+          alert('Failed to download resource');
+        }
+      }
+    </script>
+  </body>
+</html>

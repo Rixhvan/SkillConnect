@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SKILL CONNECT - Add Course</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <i class="bi bi-lightning-charge-fill me-2"></i>SKILL CONNECT
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="project.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="browseCoursesPage.html"
+                >Browse Courses</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="teacherLoginPage.html">Teacher Login</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="studentLoginPage.html">Student Login</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="aboutPage.html">About</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div id="add-course-page" class="page">
+      <div class="container dashboard-container">
+        <div class="dashboard-header">
+          <h2>Add New Course</h2>
+          <p class="text-muted">Create a new course to share your knowledge</p>
+        </div>
+
+        <div class="add-course-form">
+          <form onsubmit="handleAddCourse(event)">
+            <div class="form-section">
+              <h3 class="form-section-title">Basic Information</h3>
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="course-title" class="form-label"
+                      >Course Title</label
+                    >
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="course-title"
+                      required
+                    />
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="course-category" class="form-label"
+                      >Category</label
+                    >
+                    <select class="form-select" id="course-category" required>
+                      <option value="">Select Category</option>
+                      <option>Programming</option>
+                      <option>Design</option>
+                      <option>Business</option>
+                      <option>Language</option>
+                      <option>Music</option>
+                      <option>Other</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="course-description" class="form-label"
+                  >Course Description</label
+                >
+                <textarea
+                  class="form-control form-textarea"
+                  id="course-description"
+                  required
+                ></textarea>
+              </div>
+
+              <div class="row">
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label for="course-level" class="form-label">Level</label>
+                    <select class="form-select" id="course-level" required>
+                      <option value="">Select Level</option>
+                      <option>Beginner</option>
+                      <option>Intermediate</option>
+                      <option>Advanced</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label for="course-duration" class="form-label"
+                      >Duration (weeks)</label
+                    >
+                    <input
+                      type="number"
+                      class="form-control"
+                      id="course-duration"
+                      min="1"
+                      required
+                    />
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label for="course-price" class="form-label"
+                      >Price ($)</label
+                    >
+                    <input
+                      type="number"
+                      class="form-control"
+                      id="course-price"
+                      min="0"
+                      step="0.01"
+                      required
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3 class="form-section-title">Course Content</h3>
+              <div class="form-group">
+                <label for="course-objectives" class="form-label"
+                  >Learning Objectives</label
+                >
+                <textarea
+                  class="form-control form-textarea"
+                  id="course-objectives"
+                  placeholder="What will students learn in this course?"
+                  required
+                ></textarea>
+              </div>
+              <div class="form-group">
+                <label for="course-requirements" class="form-label"
+                  >Prerequisites</label
+                >
+                <textarea
+                  class="form-control form-textarea"
+                  id="course-requirements"
+                  placeholder="What should students know before taking this course?"
+                ></textarea>
+              </div>
+              <div class="form-group">
+                <label for="course-image" class="form-label">Course Image URL</label>
+                <input
+                  type="url"
+                  class="form-control"
+                  id="course-image"
+                  placeholder="https://example.com/image.jpg"
+                />
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3 class="form-section-title">Schedule</h3>
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="course-start-date" class="form-label"
+                      >Start Date</label
+                    >
+                    <input
+                      type="date"
+                      class="form-control"
+                      id="course-start-date"
+                      required
+                    />
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="course-time" class="form-label"
+                      >Class Time</label
+                    >
+                    <input
+                      type="time"
+                      class="form-control"
+                      id="course-time"
+                      required
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="course-frequency" class="form-label"
+                      >Frequency</label
+                    >
+                    <select class="form-select" id="course-frequency" required>
+                      <option value="">Select Frequency</option>
+                      <option>Daily</option>
+                      <option>Weekly</option>
+                      <option>Bi-weekly</option>
+                      <option>Monthly</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="course-max-students" class="form-label"
+                      >Maximum Students</label
+                    >
+                    <input
+                      type="number"
+                      class="form-control"
+                      id="course-max-students"
+                      min="1"
+                      required
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-end">
+              <button
+                type="button"
+                class="btn btn-outline-secondary me-2"
+                onclick="window.location.href='teacherDashboard.html';"
+              >
+                Back to Dashboard
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-secondary me-2"
+                onclick="window.location.href='teacherDashboard.html';"
+              >
+                Cancel
+              </button>
+              <button type="submit" class="btn btn-primary">
+                Create Course
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      async function handleAddCourse(event) {
+        event.preventDefault();
+
+        // ** THIS IS THE FIX **
+        // We now get the 'userId' from localStorage, which is reliable.
+        const teacherId = localStorage.getItem("userId");
+        if (!teacherId) {
+          alert("Please login first!");
+          window.location.href = "teacherLoginPage.html";
+          return;
+        }
+
+        const payload = {
+          // Send the teacherId instead of the username
+          teacherId: parseInt(teacherId), 
+          title: document.getElementById("course-title").value.trim(),
+          description: document.getElementById("course-description").value.trim(),
+          level: document.getElementById("course-level").value,
+          durationWeeks: parseInt(document.getElementById("course-duration").value || "0", 10),
+          price: parseFloat(document.getElementById("course-price").value || "0"),
+          category: document.getElementById("course-category").value,
+          tags: [document.getElementById("course-category").value],
+          image: document.getElementById("course-image").value.trim() || null
+        };
+
+        // basic validation
+        if (!payload.title || !payload.description || !payload.teacherId) {
+          alert("Please fill required fields (title / description / category).");
+          return;
+        }
+
+        try {
+          const res = await fetch("http://localhost/skillconnectfinal/backend/courses/create.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify(payload),
+          });
+
+          const data = await res.json();
+          if (res.ok) {
+            alert("Course added successfully!");
+            window.location.href = "teacherDashboard.html";
+          } else {
+            console.error("Create course error:", res.status, data);
+            alert(data.error || data.message || "Failed to add course");
+          }
+        } catch (err) {
+          console.error("Network error creating course:", err);
+          alert("Error connecting to server");
+        }
+      }
+    </script>
+  </body>
+</html>

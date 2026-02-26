@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SKILL CONNECT - Learn & Teach Together</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      /* Full height and background */
+      html,
+      body {
+        height: 100%;
+        background-color: #f8f9fa;
+      }
+
+      /* Center the login form */
+      #teacher-login-page {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: calc(100vh - 70px); /* subtract navbar height */
+        padding: 20px;
+      }
+
+      /* Auth container card */
+      .auth-container {
+        max-width: 500px;
+        width: 100%;
+        padding: 30px;
+        border-radius: 10px;
+        background-color: #fff;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      }
+      .auth-header h2 {
+        font-weight: 700;
+      }
+
+      .auth-header p {
+        color: #ffffff;
+      }
+
+      .btn-auth {
+        width: 100%;
+        background-color: #007bff;
+        color: #fff;
+      }
+
+      .btn-auth:hover {
+        background-color: #0056b3;
+        color: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <i class="bi bi-lightning-charge-fill me-2"></i>SKILL CONNECT
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="project.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="browseCoursesPage.html"
+                >Browse Courses</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="teacherLoginPage.html">Teacher Login</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="studentLoginPage.html">Student Login</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="aboutPage.html">About</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Teacher Login Page -->
+    <div id="teacher-login-page">
+      <div class="auth-container">
+        <div class="auth-header text-center mb-4">
+          <h2>Teacher Login</h2>
+          <p>Access your teaching dashboard</p>
+        </div>
+        <form id="teacher-login-form">
+          <div class="mb-3">
+            <label for="teacher-email" class="form-label"
+              >Email Address or Username</label
+            >
+            <input
+              type="text"
+              class="form-control"
+              id="teacher-input"
+              required
+            />
+          </div>
+          <div class="mb-3">
+            <label for="teacher-password" class="form-label">Password</label>
+            <input
+              type="password"
+              class="form-control"
+              id="teacher-password"
+              required
+            />
+          </div>
+          <div class="mb-3 form-check">
+            <input
+              type="checkbox"
+              class="form-check-input"
+              id="teacher-remember"
+            />
+            <label class="form-check-label" for="teacher-remember"
+              >Remember me</label
+            >
+          </div>
+          <label class="form-check-label" for="show-password">
+            <input
+              type="checkbox"
+              class="form-check-input"
+              id="show-password"
+              style="margin: 1px; width: 15px; height: 15px"
+            />
+            Show Password
+          </label>
+          <button type="button" onclick="login()" class="btn btn-auth">
+            Login
+          </button>
+          <div class="text-center mt-3">
+            <p>
+              Don't have an account?
+              <a href="teacherSignupPage.html">Sign up</a>
+            </p>
+            <p>
+              <a href="project.html">Back to Home</a>
+            </p>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- JS -->
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const userInput = document.getElementById("teacher-input");
+      const passwordInput = document.getElementById("teacher-password");
+      const showPasswordCheckbox = document.getElementById("show-password");
+
+      // Enable password only if username has text
+      userInput.addEventListener("input", () => {
+        passwordInput.disabled = userInput.value.trim() === "";
+      });
+      // Show/hide password toggle
+      showPasswordCheckbox.addEventListener("change", () => {
+        passwordInput.type = showPasswordCheckbox.checked ? "text" : "password";
+      });
+
+      async function login() {
+        const user = document.getElementById("teacher-input").value.trim();
+        const pass = document.getElementById("teacher-password").value.trim();
+        const role = "teacher";
+
+        if (!user || !pass) {
+          alert("Please fill in all fields");
+          return;
+        }
+
+        const loginButton = document.querySelector(".btn-auth");
+        loginButton.disabled = true;
+
+        try {
+          const res = await fetch("http://localhost/skillconnectfinal/backend/auth/login.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            credentials: 'include',
+            body: JSON.stringify({ identifier: user, password: pass, role })
+          });
+
+          const data = await res.json();
+          console.log("Teacher login response:", res.status, data);
+
+          if (res.ok && data.user) {
+            // set consistent keys used across the app
+            localStorage.setItem("userId", data.user.id);
+            localStorage.setItem("username", data.user.email || data.user.username || user);
+            localStorage.setItem("userName", data.user.name || data.user.username || user);
+            localStorage.setItem("name", data.user.name || data.user.username || user);
+            localStorage.setItem("role", data.user.role || role);
+            localStorage.setItem("user", data.user.username || data.user.email || user);
+            localStorage.setItem("isLoggedIn", "true");
+
+            window.location.href = "teacherDashboard.html";
+          } else {
+            alert(data.error || data.message || "Invalid credentials");
+          }
+        } catch (err) {
+          console.error("Teacher login fetch error:", err);
+          alert("Error connecting to server");
+        } finally {
+          loginButton.disabled = false;
+        }
+      }
+    </script>
+  </body>
+</html>

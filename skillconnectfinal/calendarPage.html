@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SKILL CONNECT - Learn & Teach Together</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      /* Fix for calendar overflow */
+      .calendar-container {
+        border: 1px solid #dee2e6;
+        border-radius: 10px;
+        padding: 20px;
+        background-color: #fff;
+        overflow-x: auto;
+      }
+
+      .calendar-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+        flex-wrap: wrap;
+      }
+
+      .calendar-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 10px;
+        text-align: center;
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .calendar-day {
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        padding: 10px;
+        min-height: 70px;
+        font-size: 0.9rem;
+        background-color: #f8f9fa;
+        position: relative;
+      }
+
+      .calendar-day.today {
+        background-color: #e7f1ff;
+        border-color: #0d6efd;
+        font-weight: bold;
+      }
+
+      .calendar-day.has-event {
+        background-color: #d8eaff;
+        border-color: #0d6efd;
+      }
+
+      .session-text {
+        font-size: 0.75rem;
+        color: #0d6efd;
+        margin-top: 6px;
+        display: block;
+        word-break: break-word;
+      }
+
+      /* Responsive fixes */
+      @media (max-width: 768px) {
+        .calendar-day {
+          font-size: 0.8rem;
+          min-height: 60px;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .calendar-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <i class="bi bi-lightning-charge-fill me-2"></i>SKILL CONNECT
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="project.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="browseCoursesPage.html"
+                >Browse Courses</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="teacherLoginPage.html">Teacher Login</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="studentLoginPage.html">Student Login</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="aboutPage.html">About</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Calendar Page -->
+    <div id="calendar-page" class="page">
+      <div class="container dashboard-container">
+        <div class="dashboard-header mt-4">
+          <h2>Calendar</h2>
+          <p class="text-muted">Schedule and manage your sessions</p>
+        </div>
+
+        <div class="row">
+          <div class="col-lg-8 mb-4">
+            <div class="calendar-container shadow-sm">
+              <div class="calendar-header">
+                <button class="btn btn-outline-secondary btn-sm">
+                  <i class="bi bi-chevron-left"></i>
+                </button>
+                <h4 class="m-0">October 2025</h4>
+                <button class="btn btn-outline-secondary btn-sm">
+                  <i class="bi bi-chevron-right"></i>
+                </button>
+              </div>
+
+              <div class="calendar-grid">
+                <div class="calendar-day text-muted">Sun</div>
+                <div class="calendar-day text-muted">Mon</div>
+                <div class="calendar-day text-muted">Tue</div>
+                <div class="calendar-day text-muted">Wed</div>
+                <div class="calendar-day text-muted">Thu</div>
+                <div class="calendar-day text-muted">Fri</div>
+                <div class="calendar-day text-muted">Sat</div>
+
+                <!-- Days -->
+                <div class="calendar-day text-muted">28</div>
+                <div class="calendar-day text-muted">29</div>
+                <div class="calendar-day text-muted">30</div>
+                <div class="calendar-day text-muted">31</div>
+                <div class="calendar-day" data-day="1">1</div>
+                <div class="calendar-day" data-day="2">2</div>
+                <div class="calendar-day" data-day="3">3</div>
+                <div class="calendar-day" data-day="4">4</div>
+                <div class="calendar-day" data-day="5">5</div>
+                <div class="calendar-day" data-day="6">6</div>
+                <div class="calendar-day" data-day="7">7</div>
+                <div class="calendar-day" data-day="8">8</div>
+                <div class="calendar-day" data-day="9">9</div>
+                <div class="calendar-day" data-day="10">10</div>
+                <div class="calendar-day" data-day="11">11</div>
+                <div class="calendar-day" data-day="12">12</div>
+                <div class="calendar-day" data-day="13">13</div>
+                <div class="calendar-day" data-day="14">14</div>
+                <div class="calendar-day today has-event" data-day="15">15</div>
+                <div class="calendar-day has-event" data-day="16">16</div>
+                <div class="calendar-day" data-day="17">17</div>
+                <div class="calendar-day" data-day="18">18</div>
+                <div class="calendar-day" data-day="19">19</div>
+                <div class="calendar-day" data-day="20">20</div>
+                <div class="calendar-day" data-day="21">21</div>
+                <div class="calendar-day has-event" data-day="22">22</div>
+                <div class="calendar-day" data-day="23">23</div>
+                <div class="calendar-day" data-day="24">24</div>
+                <div class="calendar-day" data-day="25">25</div>
+                <div class="calendar-day" data-day="26">26</div>
+                <div class="calendar-day" data-day="27">27</div>
+                <div class="calendar-day" data-day="28">28</div>
+                <div class="calendar-day" data-day="29">29</div>
+                <div class="calendar-day" data-day="30">30</div>
+                <div class="calendar-day" data-day="31">31</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="dashboard-card shadow-sm p-3 rounded bg-white">
+              <h4 class="mb-4">Upcoming Sessions</h4>
+              <div id="upcomingSessions" class="list-group"></div>
+
+              <button
+                class="btn btn-primary w-100 mt-3"
+                data-bs-toggle="modal"
+                data-bs-target="#scheduleModal"
+              >
+                <i class="bi bi-plus-circle me-2"></i>Schedule New Session
+              </button>
+
+              <div class="mt-3 d-flex justify-content-between">
+                <button
+                  class="btn btn-outline-secondary btn-sm"
+                  onclick="window.location.href='browseCoursesPage.html'"
+                >
+                  Back to Browse Courses
+                </button>
+                <button
+                  class="btn btn-outline-secondary btn-sm"
+                  onclick="window.location.href='teacherDashboard.html'"
+                >
+                  Back to Teacher Dashboard
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const sessionList = document.getElementById("upcomingSessions");
+      const defaultSession = {
+        date: "Mon October 10 2025",
+        day: 10,
+        time: "10:00",
+        subject: "Introduction to C Programming",
+        desc: "Basics of variables, loops, and functions.",
+      };
+
+      window.onload = function () {
+        let stored = JSON.parse(localStorage.getItem("sessions"));
+        if (!stored || stored.length === 0) {
+          stored = [defaultSession];
+          localStorage.setItem("sessions", JSON.stringify(stored));
+        }
+        stored.forEach((session) => addSessionToUI(session));
+      };
+
+      document
+        .getElementById("scheduleForm")
+        ?.addEventListener("submit", function (e) {
+          e.preventDefault();
+          const date = new Date(document.getElementById("sessionDate").value);
+          const day = date.getDate();
+          const time = document.getElementById("sessionTime").value;
+          const subject = document.getElementById("sessionSubject").value;
+          const desc = document.getElementById("sessionDesc").value;
+
+          const sessionData = {
+            date: date.toDateString(),
+            day,
+            time,
+            subject,
+            desc,
+          };
+          addSessionToUI(sessionData);
+
+          const sessions = JSON.parse(localStorage.getItem("sessions")) || [];
+          sessions.push(sessionData);
+          localStorage.setItem("sessions", JSON.stringify(sessions));
+
+          const modal = bootstrap.Modal.getInstance(
+            document.getElementById("scheduleModal")
+          );
+          modal.hide();
+          e.target.reset();
+        });
+
+      function addSessionToUI({ date, day, time, subject, desc }) {
+        const dayCell = document.querySelector(
+          `.calendar-day[data-day="${day}"]`
+        );
+        if (dayCell) {
+          const text = document.createElement("span");
+          text.classList.add("session-text");
+          text.textContent = subject;
+          dayCell.appendChild(text);
+          dayCell.classList.add("has-event");
+        }
+
+        const newItem = document.createElement("a");
+        newItem.classList.add("list-group-item", "list-group-item-action");
+        newItem.innerHTML = `
+          <div class="d-flex w-100 justify-content-between">
+            <h6 class="mb-1">${subject}</h6>
+            <small>${date}</small>
+          </div>
+          <p class="mb-1">${desc}</p>
+          <small>${time}</small>
+        `;
+        sessionList.appendChild(newItem);
+      }
+    </script>
+  </body>
+</html>

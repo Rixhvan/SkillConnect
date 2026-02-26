@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SKILL CONNECT - Learn & Teach Together</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .btn-outline-success.btn-sm {
+        border-radius: 20px;
+        font-weight: 500;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <i class="bi bi-lightning-charge-fill me-2"></i>SKILL CONNECT
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="project.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="browseCoursesPage.html"
+                >Browse Courses</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="teacherLoginPage.html">Teacher Login</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="studentLoginPage.html">Student Login</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="aboutPage.html">About</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div id="course-details-page" class="page">
+      <div class="container dashboard-container">
+        <div
+          class="dashboard-header d-flex justify-content-between align-items-center"
+        >
+          <button
+            class="btn btn-outline-secondary"
+            onclick="window.location.href='browseCoursesPage.html';"
+          >
+            <i class="bi bi-arrow-left me-2"></i>Back to Courses
+          </button>
+          <button id="back-to-dashboard" class="btn btn-secondary">
+            Back to Dashboard
+          </button>
+        </div>
+
+        <div class="row mt-4">
+          <div class="col-md-8">
+            <div class="dashboard-card">
+              <h2 id="course-title">Loading...</h2>
+              <div class="d-flex align-items-center mb-3">
+                <div class="user-avatar me-3" id="instructor-avatar">--</div>
+                <div>
+                  <h5 id="course-instructor" class="mb-0">Loading...</h5>
+                  <div class="verification-badge">
+                    <i class="bi bi-patch-check-fill"></i> Verified Teacher
+                  </div>
+                </div>
+              </div>
+
+              <div class="d-flex flex-wrap mb-4">
+                <span class="badge bg-primary me-2 mb-2" id="course-category"
+                  >Category</span
+                >
+              </div>
+
+              <h4 class="mb-3">Course Description</h4>
+              <p id="course-description">Loading description...</p>
+
+              <h4 class="mb-3 mt-4">What You'll Learn</h4>
+              <ul id="course-learnings">
+                <li>Learning outcomes will appear here...</li>
+              </ul>
+
+              <h4 class="mb-3 mt-4">Course Content</h4>
+              <div class="accordion" id="courseContent">
+                <div class="accordion-item">
+                  <h2 class="accordion-header" id="headingOne">
+                    <button
+                      class="accordion-button"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#collapseOne"
+                    >
+                      Section 1: Overview
+                    </button>
+                  </h2>
+                  <div
+                    id="collapseOne"
+                    class="accordion-collapse collapse show"
+                    data-bs-parent="#courseContent"
+                  >
+                    <div class="accordion-body">
+                      <ul>
+                        <li>Course introduction</li>
+                        <li>Instructor overview</li>
+                        <li>How to get the most from this course</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="dashboard-card">
+              <div class="text-center mb-4">
+                <img
+                  id="course-image"
+                  src="https://picsum.photos/seed/default/300/200.jpg"
+                  class="img-fluid rounded"
+                  alt="Course Image"
+                />
+              </div>
+              <h3 class="mb-3">₹<span id="course-price">0</span></h3>
+              <div class="d-grid gap-2">
+                <button id="enrollBtn" class="btn btn-primary btn-lg">Enroll Now</button>
+                <button class="btn btn-outline-primary">Add to Wishlist</button>
+              </div>
+
+              <hr />
+              <div id="rating-form-container">
+                <h5>Rate this Course</h5>
+                <p id="rating-status" class="text-muted small"></p>
+                <div class="mb-2">
+                    <select id="rating-select" class="form-select form-select-sm">
+                        <option value="5">5 Stars (Excellent)</option>
+                        <option value="4">4 Stars (Good)</option>
+                        <option value="3">3 Stars (Average)</option>
+                        <option value="2">2 Stars (Poor)</option>
+                        <option value="1">1 Star (Bad)</option>
+                    </select>
+                </div>
+                <textarea id="rating-review" class="form-control form-control-sm mb-2" rows="2" placeholder="Write an optional review..."></textarea>
+                <button id="submit-rating-btn" class="btn btn-sm btn-outline-primary">Submit Rating</button>
+              </div>
+              <hr />
+              <div class="course-meta d-flex flex-column gap-2">
+                <div class="d-flex justify-content-between">
+                  <span><i class="bi bi-clock me-2"></i>Duration:</span>
+                  <span id="course-duration">--</span>
+                </div>
+                <div class="d-flex justify-content-between">
+                  <span><i class="bi bi-bar-chart me-2"></i>Level:</span>
+                  <span id="course-level">--</span>
+                </div>
+                <div class="d-flex justify-content-between">
+                  <span><i class="bi bi-people me-2"></i>Students:</span>
+                  <span id="course-students">--</span>
+                </div>
+                <div class="d-flex justify-content-between">
+                  <span
+                    ><i class="bi bi-star-fill text-warning me-2"></i
+                    >Rating:</span
+                  >
+                  <span id="course-rating">--</span>
+                </div>
+                <div class="d-flex justify-content-between">
+                  <span><i class="bi bi-translate me-2"></i>Language:</span>
+                  <span id="course-language">English</span>
+                </div>
+                <div class="d-flex justify-content-between">
+                  <span
+                    ><i class="bi bi-patch-check me-2"></i>Certificate:</span
+                  >
+                  <span>Yes</span>
+                </div>
+                <div class="mt-4 text-center">
+                  <button
+                    class="btn btn-outline-success btn-sm"
+                    id="attend-quiz-btn"
+                  >
+                    <i class="bi bi-question-circle me-2"></i>Attend Quiz
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const API_BASE = "http://localhost/skillconnectfinal/backend";
+      const urlParams = new URLSearchParams(window.location.search);
+      const courseId = urlParams.get("courseId");
+      const enrollBtn = document.getElementById("enrollBtn");
+      
+      // **THIS IS THE UPDATED PART**
+      // Get the student's ID from localStorage
+      const studentId = localStorage.getItem("userId"); 
+      const studentUsername = localStorage.getItem("username"); 
+      // **END OF UPDATED PART**
+
+
+      // Link the quiz button to the course
+      document.getElementById("attend-quiz-btn").onclick = () => {
+        window.location.href = `quizPage.html?courseId=${courseId}`;
+      };
+
+      // disable if not logged in
+      if (!studentUsername) {
+        enrollBtn && (enrollBtn.disabled = true);
+        if (enrollBtn) enrollBtn.textContent = "Login to Enroll";
+      }
+
+      async function loadCourseDetails() {
+        try {
+          const res = await fetch(`${API_BASE}/courses/get.php?id=${encodeURIComponent(courseId)}`);
+          if (!res.ok) throw new Error("Course not found");
+          const course = await res.json();
+
+          document.getElementById("course-title").textContent = course.title;
+          document.getElementById("course-instructor").textContent = "By " + (course.instructorName || "Instructor");
+          document.getElementById("course-description").textContent = course.description || "";
+          document.getElementById("course-category").textContent = course.category || "Category";
+          document.getElementById("course-price").textContent = course.price || 0;
+          document.getElementById("course-image").src = course.image || "https://picsum.photos/seed/default/300/200.jpg";
+          document.getElementById("course-duration").textContent = (course.duration_weeks || "--") + " Weeks";
+          document.getElementById("course-level").textContent = course.level || "--";
+          document.getElementById("course-rating").textContent = course.rating || "--";
+          document.getElementById("course-students").textContent = "0";
+
+        } catch (err) {
+          console.warn("Course details fetch failed, using fallback:", err.message);
+        }
+      }
+
+      if (enrollBtn) {
+        enrollBtn.addEventListener("click", async () => {
+          
+          // **THIS IS THE UPDATED PART**
+          // Check for studentId now
+          if (!studentId) return alert("Please login first!"); 
+
+          try {
+            const res = await fetch(`${API_BASE}/enrollments/enroll.php`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              // Send the studentId (as a number)
+              body: JSON.stringify({ 
+                studentId: parseInt(studentId), 
+                courseId: parseInt(courseId) 
+              })
+            });
+            // **END OF UPDATED PART**
+
+            const data = await res.json();
+            if (res.ok) {
+              alert("Enrolled successfully!");
+              enrollBtn.disabled = true;
+              enrollBtn.textContent = "Enrolled";
+            } else {
+              alert(data.error || data.message || "Enrollment failed");
+            }
+          } catch (err) {
+            console.warn("Enrollment API not available, simulating success:", err.message);
+            alert("Enrolled (simulated)");
+            enrollBtn.disabled = true;
+            enrollBtn.textContent = "Enrolled";
+          }
+        });
+      }
+
+      // JAVASCRIPT FOR RATING FORM
+      async function handleSubmitRating() {
+        const userId = localStorage.getItem("userId");
+        if (!userId) {
+          alert("Please login to rate this course.");
+          return;
+        }
+
+        const rating = document.getElementById("rating-select").value;
+        const review_text = document.getElementById("rating-review").value;
+        const btn = document.getElementById("submit-rating-btn");
+        const statusEl = document.getElementById("rating-status");
+        
+        btn.disabled = true;
+        btn.textContent = "Submitting...";
+
+        try {
+          const res = await fetch(`${API_BASE}/courses/rate.php`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              userId: parseInt(userId),
+              courseId: parseInt(courseId),
+              rating: parseInt(rating),
+              review_text: review_text
+            })
+          });
+
+          if (res.ok) {
+            statusEl.textContent = "Rating submitted! Thank you.";
+            statusEl.className = "text-success small";
+            btn.style.display = 'none';
+            document.getElementById('rating-select').disabled = true;
+            document.getElementById('rating-review').disabled = true;
+          } else {
+            const data = await res.json();
+            statusEl.textContent = data.error || "Failed to submit rating.";
+            statusEl.className = "text-danger small";
+            btn.disabled = false;
+            btn.textContent = "Submit Rating";
+          }
+        } catch (err) {
+          console.error(err);
+          statusEl.textContent = "Server error. Please try again.";
+          statusEl.className = "text-danger small";
+          btn.disabled = false;
+          btn.textContent = "Submit Rating";
+        }
+      }
+      
+      // Attach the listener
+      document.getElementById("submit-rating-btn").addEventListener("click", handleSubmitRating);
+
+      loadCourseDetails();
+    </script>
+  </body>
+</html>

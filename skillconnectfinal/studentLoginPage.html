@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SKILL CONNECT - Learn & Teach Together</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <i class="bi bi-lightning-charge-fill me-2"></i>SKILL CONNECT
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="project.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="browseCoursesPage.html"
+                >Browse Courses</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="teacherLoginPage.html">Teacher Login</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="studentLoginPage.html">Student Login</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="aboutPage.html">About</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <!-- Student Login Page -->
+    <div id="student-login-page" class="page">
+      <div class="auth-container">
+        <div class="auth-header">
+          <h2>Student Login</h2>
+          <p>Access your learning dashboard</p>
+        </div>
+        <div class="auth-body">
+          <form id="student-login-form">
+            <div class="mb-3">
+              <label for="student-input" class="form-label"
+                >Email Address or Username</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                id="student-input"
+                required
+              />
+            </div>
+            <div class="mb-3">
+              <label for="student-password" class="form-label">Password</label>
+              <input
+                type="password"
+                class="form-control"
+                id="student-password"
+                required
+                disabled
+              />
+            </div>
+            <div class="mb-3 form-check">
+              <input
+                type="checkbox"
+                class="form-check-input"
+                id="student-remember"
+              />
+              <label class="form-check-label" for="student-remember"
+                >Remember me</label
+              >
+            </div>
+            <label
+              style="
+                font-size: 14px;
+                cursor: pointer;
+                display: inline-flex;
+                align-items: center;
+                gap: 3px;
+                white-space: nowrap;
+              "
+            >
+              <input
+                type="checkbox"
+                id="show-password"
+                style="margin: 0; width: 14px; height: 14px"
+              />
+              Show Password
+            </label>
+            <button type="button" onclick="login()" class="btn btn-auth">
+              Login
+            </button>
+            <div class="text-center mt-3">
+              <p>
+                Don't have an account?
+                <a href="studentSigninPage.html">Sign up</a>
+              </p>
+              <p>
+                <a href="project.html">Back to Home</a>
+              </p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    <!-- JS -->
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const userInput = document.getElementById("student-input");
+      const passwordInput = document.getElementById("student-password");
+      const showPasswordCheckbox = document.getElementById("show-password");
+
+      // Enable password only if username has text
+      userInput.addEventListener("input", () => {
+        passwordInput.disabled = userInput.value.trim() === "";
+      });
+      // Show/hide password toggle
+      showPasswordCheckbox.addEventListener("change", () => {
+        passwordInput.type = showPasswordCheckbox.checked ? "text" : "password";
+      });
+
+      async function login() {
+        const user = document.getElementById("student-input").value.trim();
+        const pass = document.getElementById("student-password").value;
+        const role = "student";
+
+        if (!user || !pass) {
+          alert("Please fill in all fields");
+          return;
+        }
+
+        try {
+          const res = await fetch("http://localhost/skillconnectfinal/backend/auth/login.php", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify({
+              identifier: user,
+              password: pass,
+              role: role
+            })
+          });
+
+          const data = await res.json();
+          console.log("Login response:", res.status, data);
+
+          if (res.ok && data.user) {
+            // set consistent keys used across the app
+            localStorage.setItem("userId", data.user.id);
+            localStorage.setItem("username", data.user.email || data.user.username || user);
+            localStorage.setItem("userName", data.user.name || data.user.username || user);
+            localStorage.setItem("name", data.user.name || data.user.username || user);
+            localStorage.setItem("role", data.user.role || role);
+            localStorage.setItem("user", data.user.username || data.user.email || user); // legacy
+            localStorage.setItem("isLoggedIn", "true");
+
+            // navigate to student dashboard
+            window.location.href = "studentDashboard.html";
+          } else {
+            alert(data.error || data.message || "Login failed");
+          }
+        } catch (err) {
+          console.error("Login error:", err);
+          alert("Error connecting to server");
+        }
+      }
+    </script>
+  </body>
+</html>

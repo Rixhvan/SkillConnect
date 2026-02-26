@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SKILL CONNECT - Chat</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .user-avatar {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        background-color: #007bff;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-size: 16px;
+        text-transform: uppercase;
+        flex-shrink: 0;
+      }
+      .chat-messages {
+        height: 450px; /* Made slightly taller */
+        overflow-y: auto;
+      }
+      .list-group-item {
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <i class="bi bi-lightning-charge-fill me-2"></i>SKILL CONNECT
+        </a>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="project.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" id="dashboard-link" href="#">Dashboard</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div id="chat-page" class="page">
+      <div class="container dashboard-container">
+        <div class="row">
+          <div class="col-md-4">
+            <div class="dashboard-card">
+              <h4 class="mb-4">Contacts</h4>
+              <div class="list-group" id="contact-list">
+                <p id="contact-loading-message" class="text-muted">
+                  Loading contacts...
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-8">
+            <div class="chat-container">
+              <div class="chat-header">
+                <div class="d-flex align-items-center">
+                  <div class="user-avatar me-3" id="chat-avatar">--</div>
+                  <div>
+                    <h5 class="mb-0" id="chat-with-name">Select a Contact</h5>
+                    <small id="chat-with-role"
+                      >...to start messaging</small
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div class="chat-messages" id="chatMessages">
+                </div>
+
+              <div class="chat-input">
+                <input
+                  type="text"
+                  id="chatInput"
+                  placeholder="Type a message..."
+                  disabled
+                />
+                <button id="sendBtn" disabled>
+                  <i class="bi bi-send"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const API_BASE = "http://localhost/skillconnectfinal/backend";
+      const CURRENT_USER_ID = localStorage.getItem("userId");
+      const CURRENT_USER_ROLE = localStorage.getItem("role");
+      let ACTIVE_CHAT_USER = null; // This will store the {id, name} of the person we are chatting with
+
+      const contactListEl = document.getElementById("contact-list");
+      const contactLoadingMsg = document.getElementById(
+        "contact-loading-message"
+      );
+      const chatMessagesEl = document.getElementById("chatMessages");
+      const chatInputEl = document.getElementById("chatInput");
+      const sendBtnEl = document.getElementById("sendBtn");
+      const chatAvatarEl = document.getElementById("chat-avatar");
+      const chatWithNameEl = document.getElementById("chat-with-name");
+      const chatWithRoleEl = document.getElementById("chat-with-role");
+
+      // 1. Load Contacts and Check URL on Page Load
+      document.addEventListener("DOMContentLoaded", async () => {
+        if (!CURRENT_USER_ID || !CURRENT_USER_ROLE) {
+          // User is not logged in, redirect
+          window.location.href = "studentLoginPage.html";
+          return;
+        }
+
+        // Set dashboard link
+        const dashLink = document.getElementById("dashboard-link");
+        if (CURRENT_USER_ROLE === "teacher") {
+          dashLink.href = "teacherDashboard.html";
+        } else {
+          dashLink.href = "studentDashboard.html";
+        }
+
+        // Load all contacts for the side panel
+        await loadContacts();
+
+        // Check if we came here from a dashboard link
+        const urlParams = new URLSearchParams(window.location.search);
+        const chatWithId = urlParams.get("chatWithId");
+        const chatWithName = urlParams.get("chatWithName");
+
+        if (chatWithId && chatWithName) {
+          // We were sent here to chat with someone specifically!
+          const user = { id: parseInt(chatWithId), name: chatWithName };
+          setActiveChat(user);
+          await loadMessages(CURRENT_USER_ID, user.id);
+        }
+      });
+
+      // 2. Load all contacts for the side-list
+      async function loadContacts() {
+        try {
+          const res = await fetch(
+            `${API_BASE}/chat/contacts.php?userId=${CURRENT_USER_ID}&role=${CURRENT_USER_ROLE}`
+          );
+          if (!res.ok) throw new Error("Could not load contacts");
+
+          const contacts = await res.json();
+
+          if (contacts.length === 0) {
+            // This is what students see if not enrolled
+            contactLoadingMsg.textContent = "You have no contacts yet. Enroll in a course to chat with your teacher.";
+            return;
+          }
+
+          contactLoadingMsg.style.display = "none"; // Hide loading
+          contactListEl.innerHTML = ""; // Clear list
+
+          contacts.forEach((contact) => {
+            const contactEl = document.createElement("a");
+            contactEl.className = "list-group-item list-group-item-action";
+            contactEl.id = `contact-${contact.id}`; // Give it an ID
+            contactEl.innerHTML = `
+              <div class="d-flex align-items-center">
+                <div class="user-avatar me-3">${contact.name
+                  .charAt(0)
+                  .toUpperCase()}</div>
+                <div class="flex-grow-1">
+                  <h6 class="mb-1">${contact.name}</h6>
+                </div>
+              </div>
+            `;
+            // Add click listener to load this chat
+            contactEl.onclick = async () => {
+              const user = { id: contact.id, name: contact.name };
+              setActiveChat(user);
+              await loadMessages(CURRENT_USER_ID, user.id);
+            };
+
+            contactListEl.appendChild(contactEl);
+          });
+        } catch (err) {
+          console.error(err);
+          contactLoadingMsg.textContent = "Error loading contacts.";
+        }
+      }
+
+      // 3. Set the active chat window
+      function setActiveChat(user) {
+        ACTIVE_CHAT_USER = user;
+
+        // Highlight this contact in the list
+        document
+          .querySelectorAll(".list-group-item-action")
+          .forEach((el) => el.classList.remove("active"));
+        const activeEl = document.getElementById(`contact-${user.id}`);
+        if (activeEl) {
+          activeEl.classList.add("active");
+        }
+
+        // Update the chat header
+        chatWithNameEl.textContent = user.name;
+        chatAvatarEl.textContent = user.name.charAt(0).toUpperCase();
+        chatWithRoleEl.textContent = "Online"; // (static for now)
+
+        // Enable the chat input
+        chatInputEl.disabled = false;
+        sendBtnEl.disabled = false;
+        chatMessagesEl.innerHTML = ""; // Clear messages
+      }
+
+      // 4. Load Messages for a specific chat
+      async function loadMessages(user1Id, user2Id) {
+        chatMessagesEl.innerHTML =
+          '<p class="text-muted text-center">Loading messages...</p>';
+
+        try {
+          const res = await fetch(
+            `${API_BASE}/chat/messages.php?user1=${user1Id}&user2=${user2Id}`
+          );
+          if (!res.ok) throw new Error("Failed to fetch messages");
+
+          const messages = await res.json();
+          chatMessagesEl.innerHTML = ""; // Clear loading
+
+          if (messages.length === 0) {
+            chatMessagesEl.innerHTML =
+              '<p class="text-muted text-center">No messages yet. Say hi!</p>';
+          }
+
+          messages.forEach((msg) => {
+            renderMessage(msg.message, msg.sender_id == CURRENT_USER_ID);
+          });
+
+          // Scroll to bottom
+          chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+        } catch (err) {
+          console.error(err);
+          chatMessagesEl.innerHTML =
+            '<p class="text-danger text-center">Could not load messages.</p>';
+        }
+      }
+
+      // 5. Send a Message
+      async function sendMessage() {
+        const messageText = chatInputEl.value.trim();
+        if (messageText === "" || !ACTIVE_CHAT_USER) return;
+
+        // Optimistically render the message in the UI
+        renderMessage(messageText, true); // 'true' means it's a "sent" message
+        chatInputEl.value = "";
+
+        try {
+          const res = await fetch(`${API_BASE}/chat/messages.php`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              sender_id: parseInt(CURRENT_USER_ID),
+              receiver_id: parseInt(ACTIVE_CHAT_USER.id),
+              message: messageText,
+            }),
+          });
+
+          if (!res.ok) {
+            renderMessage("Message failed to send.", false); 
+            chatInputEl.value = messageText; 
+          }
+        } catch (err) {
+          console.error(err);
+          renderMessage("Message failed to send.", false);
+          chatInputEl.value = messageText;
+        }
+      }
+
+      // 6. Helper to draw a single message bubble
+      function renderMessage(text, isSentByMe) {
+        const messageDiv = document.createElement("div");
+        messageDiv.classList.add("message");
+        if (isSentByMe) messageDiv.classList.add("sent");
+
+        const bubble = document.createElement("div");
+        bubble.classList.add("message-bubble");
+        bubble.textContent = text;
+
+        messageDiv.appendChild(bubble);
+        chatMessagesEl.appendChild(messageDiv);
+
+        // Scroll to bottom
+        chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+      }
+
+      // 7. Event Listeners for sending
+      sendBtnEl.addEventListener("click", sendMessage);
+      chatInputEl.addEventListener("keypress", function (e) {
+        if (e.key === "Enter" && !e.shiftKey) { 
+          e.preventDefault();
+          sendMessage();
+        }
+      });
+    </script>
+  </body>
+</html>
